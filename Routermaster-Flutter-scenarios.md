@@ -38,7 +38,7 @@ Then both the profile and photo pages are created and pushed.
 
 ## Validation (Login/Logout/Sign-up Routing)
 
-The easiest way to do this is by swapping out the routing table based on the app's state. There's an example of this in the [example app](https://github.com/tomgilder/routemaster/blob/main/examples/mobile_app/lib/main.dart). 
+The easiest way to do this is by swapping out the routing table based on the app's state. There's an example of this in the [example app](https://github.com/tomgilder/routemaster/blob/main/example/mobile_app/lib/main.dart). 
 
 This could also be done using the route validation system:
 
@@ -72,4 +72,8 @@ TabRoute(
 )
 ```
 
-See [HomePage](https://github.com/tomgilder/routemaster/blob/main/examples/mobile_app/lib/pages/home_page.dart) from the example app of how pages can use this.
+See [HomePage](https://github.com/tomgilder/routemaster/blob/main/example/mobile_app/lib/pages/home_page.dart) from the example app of how pages can use this.
+
+## Custom animations 
+
+Supported by providing a custom `Page`. See `FancyAnimationPage` in [routes.dart](https://github.com/tomgilder/routemaster/blob/main/example/mobile_app/lib/routes.dart) for an example.
