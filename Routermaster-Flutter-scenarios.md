@@ -36,11 +36,24 @@ If the current route is `/feed` and you call this:
 
 Then both the profile and photo pages are created and pushed.
 
-## Login/Logout/Sign-up Routing
+## Validation (Login/Logout/Sign-up Routing)
 
 The easiest way to do this is by swapping out the routing table based on the app's state. There's an example of this in the [example app](https://github.com/tomgilder/routemaster/blob/main/examples/mobile_app/lib/main.dart). 
 
-This could also be done using the route validation system, but I think swapping the stack out makes much more sense.
+This could also be done using the route validation system:
+
+```
+WidgetRoute(
+  '/home',
+  (info) => HomePage();
+  validate: (info) => state.isUserLoggedIn,
+  onValidationFailed: (rm, info) {
+    rm.replaceNamed('/login');
+  },
+),
+```
+
+...but I think swapping the route stack is by far the best and easiest option.
 
 ## Nested Routing
 
