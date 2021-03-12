@@ -4,10 +4,9 @@ Routemaster is trying to support all the scenarios from this [Flutter storyboard
 
 Supported by providing `:name` in the path, this can then be read by the route from `pathParameters`:
 
-```
-WidgetRoute(
-    '/feed/profile/:id',
-    (info) => ProfilePage(id: info.pathParameters['id']),
+```dart
+'/feed/profile/:id': (route) => MaterialPage(
+    child: ProfilePage(search: route.pathParameters['id']),
 )
 ```
 
@@ -15,10 +14,10 @@ WidgetRoute(
 
 Routes are provided by query string values from `queryParameters`:
 
-```
-WidgetRoute(
-    '/search?text=hello',
-    (info) => ProfilePage(id: info.queryParameters['hello']),
+e.g. from route `/search?query=hello+world`:
+```dart
+'/search': (route) => MaterialPage(
+    child: SearchPage(query: queryParameters['query']), // query is 'hello world'
 )
 ```
 
@@ -32,7 +31,9 @@ Supported by pushing any deep stack path.
 
 If the current route is `/feed` and you call this:
 
-`Routemaster.of(context).pushNamed('profile/1/photo')`
+```dart
+Routemaster.of(context).pushNamed('profile/1/photo');
+```
 
 Then both the profile and photo pages are created and pushed.
 
@@ -42,34 +43,40 @@ The easiest way to do this is by swapping out the routing table based on the app
 
 This could also be done using the route validation system:
 
-```
-WidgetRoute(
-  '/home',
-  (info) => HomePage();
-  validate: (info) => state.isUserLoggedIn,
-  onValidationFailed: (rm, info) {
-    rm.replaceNamed('/login');
-  },
-),
+```dart
+'/feed/profile/:id': (info) {
+  return Guard(
+    validate: (info) {
+      return info.pathParameters['id'] == '1' ||
+          info.pathParameters['id'] == '2';
+    },
+    onValidationFailed: (rm, info) => rm.replaceNamed('/feed'),
+    child: MaterialPage(
+      child: ProfilePage(
+        id: info.pathParameters['id'],
+        message: info.queryParameters['message'],
+      ),
+    ),
+  );
+},
 ```
 
 ...but I think swapping the route stack is by far the best and easiest option.
 
 ## Nested Routing
 
-This is easily supported via the `TabRoute` type:
+This is easily supported via several tab pages, such as `CupertinoTabPage`:
 
-```
-TabRoute(
-    '/',
-    (_, tabRoute) => HomePage(tabRoute: tabRoute),
-    paths: [
-      '/feed',
-      '/search',
-      '/notifications',
-      '/settings',
-    ],
-)
+```dart
+'/': (_) => CupertinoTabPage(
+      child: HomePage(),
+      paths: [
+        '/feed',
+        '/search',
+        '/notifications',
+        '/settings',
+      ],
+    ),
 ```
 
 See [HomePage](https://github.com/tomgilder/routemaster/blob/main/example/mobile_app/lib/pages/home_page.dart) from the example app of how pages can use this.
