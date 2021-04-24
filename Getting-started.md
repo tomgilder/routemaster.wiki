@@ -43,12 +43,12 @@ class PageOne extends StatelessWidget {
 
 This shows the core of how to navigate, by calling `Routemaster.of(context).push('path')`.
 
-You either push a relative or absolute URL, similar to links in HTML. If the current route is `/foo`:
+You can push relative or absolute URLs, like links in HTML. If the current route is `/foo`:
 
-* Calling `.push('bar')` will navigate to `/foo/bar`.
-* Calling `.push('/root')` (note the initial slash) will navigate to `/root`.
+* `.push('bar')` navigates to `/foo/bar`.
+* `.push('/root')` (note the initial slash) navigates to `/root`.
 
-When running on the web, you might want to stop the user going back to the previous page. You can do this by calling `Routemaster.of(context).replace('path')`. 
+On the web, you might want to prevent going back to the previous page. You can do this by calling `Routemaster.of(context).replace('path-name')`. 
 
 # Parameters
 
