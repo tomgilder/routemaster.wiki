@@ -52,7 +52,11 @@ You either push a relative or absolute URL, similar to links in HTML. If the cur
 
 When running on the web, you might want to stop the user going back to the previous page. You can do this by calling `Routemaster.of(context).replace('path')`. 
 
-# Query parameters
+# Parameters
+
+There are two maps you can access to get path data: `queryParameters` for the query string, and `pathParameters` for the path itself.
+
+## Query parameters
 
 You can get any query string parameters from the `queryParameters` map:
 
@@ -65,3 +69,17 @@ You can get any query string parameters from the `queryParameters` map:
 ```
 
 Navigating to `/search?query=hello` will pass 'hello' to `SearchPage`.
+
+## Path parameters
+
+You can use path parameters for dynamic paths. With this route map:
+
+```dart
+'/product/:id': (routeData) => MaterialPage(
+    child: ProductPage(
+        productId: routeData.pathParameters['id'],
+    ),
+)
+```
+
+Navigating to `/product/123` will pass '123' to `ProductPage`.
