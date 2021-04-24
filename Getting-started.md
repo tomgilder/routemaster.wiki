@@ -1,6 +1,4 @@
-Routemaster maps paths (URLs) to pages using a declarative routing map.
-
-Here's a very simple example of a routing map:
+Routemaster maps paths (URLs) to pages using a declarative routing map, like this:
 
 ```dart
 final routeMap = RouteMap(
