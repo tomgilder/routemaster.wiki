@@ -24,7 +24,7 @@ void main() {
 }
 ```
 
-Now, here's the first page of the app:
+Here's the app's first page:
 
 ```dart
 class PageOne extends StatelessWidget {
