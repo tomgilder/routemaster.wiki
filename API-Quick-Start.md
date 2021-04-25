@@ -1,5 +1,13 @@
 # Quick Start
 
+Hello, thank you for checking out Routemaster! It's a new routing package that wraps over Navigator 2.0, but simply maps paths to pages.
+
+I'd love if you could read through these code snippets and let me know if there's anything you don't understand, or if any naming could be better.
+
+Feel free to [open an issue](https://github.com/tomgilder/routemaster/issues/new) or Tweet me [@tomgilder](https://twitter.com/tomgilder) with any feedback.
+
+Cheers!
+
 ## Routing
 
 Basic app routing setup:
