@@ -262,8 +262,8 @@ MaterialApp.router(
 
 ## Navigate without a context
 
+app.dart
 ```dart
-// In app.dart:
 final routemaster = RoutemasterDelegate(
   routesBuilder: (context) => routeMap,
 );
@@ -272,8 +272,12 @@ MaterialApp.router(
   routerDelegate: routemaster,
   routeInformationParser: const RoutemasterParser(),
 )
+```
 
-// Then in another file:
+my_widget.dart
+```dart
+import 'app.dart';
+
 void onTap() {
   routemaster.push('/blah');
 }
