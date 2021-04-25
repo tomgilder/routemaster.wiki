@@ -16,11 +16,12 @@ MaterialApp.router(
 )
 ```
 
-Navigate:
+Navigate from within pages:
 
 ```dart
 Routemaster.of(context).push('relative-path');
 Routemaster.of(context).push('/absolute-path');
+
 Routemaster.of(context).replace('relative-path');
 Routemaster.of(context).replace('/absolute-path');
 ```
