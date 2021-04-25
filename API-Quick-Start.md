@@ -260,6 +260,25 @@ MaterialApp.router(
 );
 ```
 
+## Navigate without a context
+
+```dart
+// In app.dart:
+final routemaster = RoutemasterDelegate(
+  routesBuilder: (context) => routeMap,
+);
+
+MaterialApp.router(
+  routerDelegate: routemaster,
+  routeInformationParser: const RoutemasterParser(),
+)
+
+// Then in another file:
+void onTap() {
+  routemaster.push('/blah');
+}
+```
+
 # API feedback
 
 Thank you for reading through! 
