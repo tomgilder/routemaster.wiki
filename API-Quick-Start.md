@@ -283,6 +283,19 @@ void onTap() {
 }
 ```
 
+# Use path URLs
+
+This stops paths having '#' them on the web. You must call `setPathUrlStrategy()` before `runApp()`.
+
+Note: this is currently a bit experimental.
+
+```dart
+void main() {
+  Routemaster.setPathUrlStrategy();
+  runApp(MyApp());
+}
+```
+
 # API feedback
 
 Thank you for reading through! 
