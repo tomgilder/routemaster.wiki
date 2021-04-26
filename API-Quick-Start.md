@@ -283,7 +283,7 @@ void onTap() {
 }
 ```
 
-# Use path URLs
+## Use path URLs
 
 This stops paths having '#' them on the web. You must call `setPathUrlStrategy()` before `runApp()`.
 
