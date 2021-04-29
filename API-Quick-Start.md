@@ -73,7 +73,7 @@ RouteMap(
   routes: {
     '/': (route) => TabPage(
           child: HomePage(),
-          paths: ['feed', 'settings'],
+          paths: ['/feed', '/settings'],
         ),
     '/feed': (route) => MaterialPage(child: FeedPage()),
     '/settings': (route) => MaterialPage(child: SettingsPage()),
@@ -119,7 +119,7 @@ RouteMap(
   routes: {
     '/': (route) => CupertinoTabPage(
           child: HomePage(),
-          paths: ['feed', 'settings'],
+          paths: ['/feed', '/settings'],
         ),
     '/feed': (route) => MaterialPage(child: FeedPage()),
     '/settings': (route) => MaterialPage(child: SettingsPage()),
