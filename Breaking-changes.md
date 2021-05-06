@@ -6,8 +6,13 @@ Sorry for the large number of breaking changes in 0.8, this is to get the API in
 
 The `onUnknownRoute` method signature has changed, and no longer provides a `BuildContext` object.
 
-If you need a context, you can get it from the `routeBuilder` callback.
+If you need a context, you can get it from the `routeBuilder` callback:
 
+```dart
+RoutemasterDelegate(routesBuilder: (BuildContext context) {
+    // Context is available here
+})
+```
 ### Old
 ```dart
 onUnknownRoute: (String route, BuildContext context) {
