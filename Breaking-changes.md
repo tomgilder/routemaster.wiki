@@ -1,4 +1,6 @@
-# Migration from 0.7.0 to 0.8.0
+# Migration from 0.7 to 0.8
+
+Sorry for the large number of breaking changes in 0.8, this is to get the API in a stable state leading to a 1.0 release. There hopefully won't be any more now.
 
 ## onUnknownRoute
 
@@ -20,7 +22,7 @@ onUnknownRoute: (String route) {
 }
 ```
 
-# Migration from 0.6.0 to 0.7.0
+# Migration from 0.6 to 0.7
 ## RouteData path property
 The path property on RouteData no longer returns the full path, including query string, to match Dart's Uri object. The full including query string is now available from the fullPath property.
 
