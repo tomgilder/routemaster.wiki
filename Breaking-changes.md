@@ -1,3 +1,25 @@
+# Migration from 0.7.0 to 0.8.0
+
+## onUnknownRoute
+
+The `onUnknownRoute` method signature has changed, and no longer provides a `BuildContext` object.
+
+If you need a context, you can get it from the `routeBuilder` callback.
+
+### Old
+```dart
+onUnknownRoute: (String route, BuildContext context) {
+    return MaterialPage(child: NotFoundPage());
+}
+```
+
+### New
+```dart
+onUnknownRoute: (String route) {
+    return MaterialPage(child: NotFoundPage());
+}
+```
+
 # Migration from 0.6.0 to 0.7.0
 ## RouteData path property
 The path property on RouteData no longer returns the full path, including query string, to match Dart's Uri object. The full including query string is now available from the fullPath property.
