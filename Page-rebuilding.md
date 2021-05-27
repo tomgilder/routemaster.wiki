@@ -5,7 +5,7 @@ For instance, let's say:
 * You have a `MainPage` that has three tabs
 * The first tab sub-page is `FeedPage` 
 
-You'd probably expect that if you rebuilt `MainPage` (say, by calling `setState()`) then the subpage would also update. 
+You'd probably expect that if you rebuilt `MainPage` (say, by calling `setState()`) then the `FeedPage` would also rebuild, because it's a descendent.
 
 This currently doesn't happen.
 
