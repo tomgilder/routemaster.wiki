@@ -1,3 +1,13 @@
+## Why isn't my page content changing?
+
+You might need to add a key to a page for Flutter to detect a page has changed:
+
+```dart
+MaterialPage(key: ValueKey('my page'), child: MyPage())
+```
+
+Also, all pages must be specifically rebuilt if some state changes. Don't rely on a parent page rebuilding, make sure every page that gets state properly depends on it.
+
 ## How do I pop multiple pages?
 
 It's a bit counterintuitive, but you push! If you're on route `/one/two/three` and want to pop back to `/one`, you can just call either `Routemaster.of(context).push('/one')` or `Routemaster.of(context).replace('/one')`, depending if you want the user to be able to go back on the web. There's no `popUntil` method.
