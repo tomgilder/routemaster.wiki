@@ -3,7 +3,8 @@
 You might need to add a key to a page for Flutter to detect a page has changed:
 
 ```dart
-MaterialPage(key: ValueKey('my page'), child: MyPage())
+MaterialPage(key: ValueKey('id1'), child: MyPage())
+MaterialPage(key: ValueKey('id2'), child: MyPage())
 ```
 
 Also, all pages must be specifically rebuilt if some state changes. Don't rely on a parent page rebuilding, make sure every page that gets state properly depends on it.
