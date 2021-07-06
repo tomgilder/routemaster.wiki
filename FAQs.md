@@ -23,3 +23,18 @@ void main() {
   runApp(MyApp());
 }
 ```
+
+## How do I make hero animations work?
+
+Hero animations will work automatically on the top-level navigator (assuming you're using `MaterialApp` or `CupertinoApp`).
+
+For any child navigators, you'll need to wrap `PageStackNavigator` in a `HeroControllerScope`, like this:
+
+```dart
+HeroControllerScope(
+  controller: MaterialApp.createMaterialHeroController(),
+  child: PageStackNavigator(
+    stack: pageStack,
+  )
+)
+```
