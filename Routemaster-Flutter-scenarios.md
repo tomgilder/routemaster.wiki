@@ -78,4 +78,4 @@ See [HomePage](https://github.com/tomgilder/routemaster/blob/main/example/mobile
 
 ## Custom animations 
 
-Supported by providing a custom `Page`. See `FancyAnimationPage` in [routes.dart](https://github.com/tomgilder/routemaster/blob/main/example/mobile_app/lib/routes.dart) for an example.
+Supported by providing a custom `Page`. See `FancyAnimationPage` in [routes.dart](https://github.com/tomgilder/routemaster/blob/e171d73995b49a66774c921eb9b2b7b48b2d6237/example/mobile_app/lib/main.dart#L196) for an example.
