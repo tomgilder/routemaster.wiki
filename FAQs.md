@@ -90,3 +90,5 @@ Then use `NoAnimationPage` in your route map:
 ```dart
 '/home': (routeData) => NoAnimationPage(child: HomePage()),
 ```
+
+See the [book store example](https://github.com/tomgilder/routemaster/blob/main/example/book_store/lib/main.dart) for an example of this.
