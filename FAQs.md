@@ -24,6 +24,12 @@ void main() {
 }
 ```
 
+Note that your server must be configured correctly to return the Flutter app from all valid URLs.
+
+For instance if you have an app at `http://dash-is-awesesome.dev` but entering `http://dash-is-awesesome.dev/about` in the address bar returns a 404 page, your server configuration needs changing so that `http://dash-is-awesesome.dev/*anything*` returns the Flutter app.
+
+When manually navigating to `http://dash-is-awesesome.dev/about` the browser sends a request to the server, even if you're currently on your Flutter app. This is how browsers work, not an issue with Routemaster or Flutter.
+
 ## How do I make hero animations work?
 
 Hero animations will work automatically on the top-level navigator (assuming you're using `MaterialApp` or `CupertinoApp`).
