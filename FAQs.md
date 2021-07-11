@@ -61,11 +61,7 @@ class NoAnimationPage<T> extends MaterialPage<T> {
 
 class NoAnimationPageRoute<T> extends PageRoute<T>
     with MaterialRouteTransitionMixin<T> {
-  NoAnimationPageRoute({
-    required MaterialPage<T> page,
-  }) : super(settings: page) {
-    assert(opaque);
-  }
+  NoAnimationPageRoute({required MaterialPage<T> page}) : super(settings: page);
 
   MaterialPage<T> get _page => settings as MaterialPage<T>;
 
@@ -98,3 +94,45 @@ Then use `NoAnimationPage` in your route map:
 ```
 
 See the [book store example](https://github.com/tomgilder/routemaster/blob/main/example/book_store/lib/main.dart) for an example of this.
+
+# How do I disable just pop animations?
+
+```dart
+class NoPopAnimationPage<T> extends MaterialPage<T> {
+  NoPopAnimationPage({required Widget child}) : super(child: child);
+
+  @override
+  Route<T> createRoute(BuildContext context) {
+    return NoPopAnimationPageRoute<T>(page: this);
+  }
+}
+
+class NoPopAnimationPageRoute<T> extends PageRoute<T>
+    with MaterialRouteTransitionMixin<T> {
+  NoPopAnimationPageRoute({
+    required MaterialPage<T> page,
+  }) : super(settings: page);
+
+  MaterialPage<T> get _page => settings as MaterialPage<T>;
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 0);
+
+  @override
+  Widget buildContent(BuildContext context) {
+    return _page.child;
+  }
+
+  @override
+  bool get maintainState => _page.maintainState;
+
+  @override
+  bool get fullscreenDialog => _page.fullscreenDialog;
+}
+```
+
+Then use `NoPopAnimationPage` in your route map:
+
+```dart
+'/home': (routeData) => NoPopAnimationPage(child: HomePage()),
+```
