@@ -66,7 +66,7 @@ class NoAnimationPageRoute<T> extends PageRoute<T>
   MaterialPage<T> get _page => settings as MaterialPage<T>;
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 0);
+  Duration get transitionDuration => Duration.zero;
 
   @override
   Widget buildTransitions(BuildContext context, Animation<double> animation,
@@ -116,7 +116,7 @@ class NoPopAnimationPageRoute<T> extends PageRoute<T>
   MaterialPage<T> get _page => settings as MaterialPage<T>;
 
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 0);
+  Duration get reverseTransitionDuration => Duration.zero;
 
   @override
   Widget buildContent(BuildContext context) {
