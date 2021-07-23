@@ -7,7 +7,9 @@ MaterialPage(key: ValueKey('id1'), child: MyPage())
 MaterialPage(key: ValueKey('id2'), child: MyPage())
 ```
 
-Also, all pages must be specifically rebuilt if some state changes. Don't rely on a parent page rebuilding, make sure every page that gets state properly depends on it.
+Also, rebuilding a `PageStackNavigator` does not make the pages rebuild.
+
+All pages must rebuild themselves if some state changes. If a parent page rebuilds, it won't rebuild the child page. Make sure every page that gets global state rebuilds via `setState` or inherited widgets (such as using `Provider.of(context)`).
 
 ## How do I pop multiple pages?
 
