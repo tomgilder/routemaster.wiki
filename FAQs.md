@@ -97,7 +97,7 @@ Then use `NoAnimationPage` in your route map:
 
 See the [book store example](https://github.com/tomgilder/routemaster/blob/main/example/book_store/lib/main.dart) for an example of this.
 
-# How do I disable just pop animations?
+## How do I disable just pop animations?
 
 ```dart
 class NoPopAnimationPage<T> extends MaterialPage<T> {
@@ -137,4 +137,29 @@ Then use `NoPopAnimationPage` in your route map:
 
 ```dart
 '/home': (routeData) => NoPopAnimationPage(child: HomePage()),
+```
+
+## How do I split up my route map?
+
+Let's say you have a huge app with multiple teams, and you don't want one massive map.
+
+You can combine multiple maps like this:
+
+```dart
+final masterRouteMap = RouteMap(routes: {
+  ...teamOneMap.routes,
+  ...teamTwoMap.routes,
+});
+
+final teamOneMap = RouteMap(
+  routes: {
+    '/app-section-one': (_) => TeamOnePage(),
+  },
+);
+
+final teamTwoMap = RouteMap(
+  routes: {
+    '/app-section-two': (_) => TeamTwoPage(),
+  },
+);
 ```
