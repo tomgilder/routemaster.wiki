@@ -163,3 +163,28 @@ final teamTwoMap = RouteMap(
   },
 );
 ```
+
+## Can I navigate without a `context`?
+
+Yes, like this:
+
+**app.dart**
+```dart
+final routemaster = RoutemasterDelegate(
+  routesBuilder: (context) => routeMap,
+);
+
+MaterialApp.router(
+  routerDelegate: routemaster,
+  routeInformationParser: RoutemasterParser(),
+);
+```
+
+**my_widget.dart**
+```dart
+import 'app.dart';
+
+void onTap() {
+  routemaster.push('/blah');
+}
+```
